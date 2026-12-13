@@ -1,12 +1,3 @@
-export type PreLaunch = {
-  active: boolean;
-  foundingSlots: number;
-  navCtaLabel: string;
-  heroPrimaryLabel: string;
-  heroSecondaryLabel: string;
-  supportingLine: string;
-};
-
 export type SiteConfig = {
   name: string;
   slogan: string;
@@ -14,14 +5,15 @@ export type SiteConfig = {
   url: string;
   nav: Array<{ label: string; href: string }>;
   social: Array<{ platform: string; href: string; verified: boolean }>;
-  preLaunch: PreLaunch;
+  membershipCtaLabel: string;
+  heroSecondaryLabel: string;
 };
 
 export const site: SiteConfig = {
   name: "Core Club",
   slogan: "Built From The Core",
   positioning:
-    "A performance-focused gym in D Ground, Faisalabad, built around strength, conditioning and recovery.",
+    "Train with purpose. Recover with intention. Experience a premium fitness club in D Ground, Faisalabad.",
   url: "https://coreclub.pk",
   nav: [
     { label: "Facilities", href: "/#facilities" },
@@ -52,13 +44,6 @@ export const site: SiteConfig = {
       verified: true,
     },
   ],
-  preLaunch: {
-    active: true,
-    foundingSlots: 200,
-    navCtaLabel: "PRE-REGISTER",
-    heroPrimaryLabel: "PRE-REGISTER",
-    heroSecondaryLabel: "EXPLORE THE CLUB",
-    supportingLine:
-      "Founding Member Pre-Booking is now open for the first 200 members.",
-  },
+  membershipCtaLabel: "JOIN THE CLUB",
+  heroSecondaryLabel: "EXPLORE THE CLUB",
 };

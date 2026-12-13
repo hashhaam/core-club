@@ -2,7 +2,7 @@
 
 **Built From The Core.**
 
-A responsive marketing and membership pre-booking website for Core Club, a performance-focused gym in D Ground, Faisalabad, Pakistan. The site introduces the club's training spaces, facilities, coaching, membership options, and women's hours, with WhatsApp flows for enquiries and payment confirmation.
+A responsive marketing and membership registration website for Core Club, a performance-focused gym in D Ground, Faisalabad, Pakistan. The site introduces the club's training spaces, facilities, coaching, membership options, and women's hours, with WhatsApp flows for enquiries and payment verification.
 
 [Website](https://coreclub.pk) · [Repository](https://github.com/hashhaam/core-club)
 
@@ -26,15 +26,15 @@ A responsive marketing and membership pre-booking website for Core Club, a perfo
 
 Core Club combines a dark visual identity, expressive typography, and restrained red and gold accents with a modular Next.js implementation. Club information is maintained in typed content files, while reusable components handle page sections, navigation, form interactions, and motion.
 
-The current experience promotes founding memberships and guides visitors from exploring the club to choosing a plan and contacting the team for manual payment verification.
+Visitors can compare the current membership plans, choose a term, and send their bank-transfer receipt to the team for manual verification.
 
 ## Features
 
 - **Club presentation:** Full-screen hero, facility statistics, equipment showcase, and dedicated sections for coaching, physiotherapy, and location information.
 - **Training spaces:** Six illustrated zones covering free weights, machines, functional training, cardio, yoga, and recovery.
 - **Facilities and amenities:** Grouped information for nutrition, wellness, classes, lockers, and club services.
-- **Membership comparison:** Regular and founding rates for one-, three-, six-, and twelve-month plans, including registration-fee information.
-- **Pre-booking flow:** Validated member details, plan selection, payment instructions, copyable bank details, and a prepared WhatsApp confirmation message.
+- **Membership comparison:** Original and discounted totals for one-, three-, six-, and twelve-month plans, with the current registration fee waiver.
+- **Registration flow:** Validated member details, plan selection, bank-transfer instructions, copyable bank details, and a prepared WhatsApp verification message.
 - **Contact experience:** Enquiry form, telephone and WhatsApp links, social profiles, Google Maps embed, and directions.
 - **Responsive navigation:** Fixed header, desktop links, mobile menu, and a back-to-top control.
 - **Motion:** Scroll-triggered reveals and a canvas-based dumbbell sequence using 32 WebP frames, with a static-image fallback.
@@ -110,7 +110,7 @@ There is currently no automated test suite or `test` script. Run linting separat
 | Route | Description |
 | --- | --- |
 | `/` | Club overview, training zones, facilities, equipment, coaching, memberships, women's hours, and location |
-| `/pre-register` | Two-step founding-member pre-booking and payment-confirmation flow |
+| `/pre-register` | Two-step membership registration and payment verification flow |
 | `/contact` | Contact information, enquiry form, opening hours, social links, and map |
 
 Homepage sections use anchor links such as `/#strength-floor`, `/#facilities`, `/#coaching`, `/#membership`, `/#womens-hours`, and `/#the-club`.
@@ -123,7 +123,7 @@ The shared root layout provides navigation, footer, analytics, and global interf
 core-club/
 ├── app/
 │   ├── contact/page.tsx          # Contact page
-│   ├── pre-register/page.tsx     # Membership pre-booking page
+│   ├── pre-register/page.tsx     # Membership registration page
 │   ├── page.tsx                  # Homepage section composition
 │   ├── layout.tsx                # Shared layout and metadata
 │   ├── fonts.ts                  # Archivo and Inter configuration
@@ -135,7 +135,7 @@ core-club/
 │   ├── contact/                  # Enquiry form
 │   ├── layout/                   # Navigation, footer, social icons, and depth rail
 │   ├── motion/                   # Reusable reveal animation
-│   ├── pre-register/             # Pre-booking form and payment instructions
+│   ├── pre-register/             # Registration form and payment instructions
 │   ├── sections/                 # Homepage content sections
 │   └── ui/                       # Buttons, cards, and back-to-top control
 ├── content/                      # Typed business content and verification flags
@@ -157,8 +157,8 @@ The `content/` directory contains the main editable business data.
 
 | File | Content |
 | --- | --- |
-| `content/site.ts` | Brand information, site URL, navigation, social links, and pre-launch messaging |
-| `content/memberships.ts` | Membership durations, regular and founding prices, registration fees, and founding-member limit |
+| `content/site.ts` | Brand information, site URL, navigation, social links, and CTA labels |
+| `content/memberships.ts` | Membership durations, original and discounted prices, and registration fees |
 | `content/location.ts` | Address, telephone numbers, WhatsApp number, and map coordinates |
 | `content/hours.ts` | Daily opening hours and mixed / women-only time segments |
 | `content/amenities.ts` | Facility groups, descriptions, and service notes |
@@ -175,13 +175,13 @@ Bank transfer details are currently defined by `paymentDetails` inside `componen
 
 ## Forms and payment workflow
 
-### Membership pre-booking
+### Membership registration
 
 1. The visitor enters a name, phone number, email address, and membership plan.
 2. Client-side validation checks the details and focuses the first invalid field when needed.
 3. The payment step displays the selected plan, amount, member details, and bank transfer instructions.
 4. The visitor makes the transfer outside the website and opens a prepared WhatsApp message.
-5. The visitor attaches a payment screenshot and sends the message. Core Club manually verifies payment and confirms membership, subject to availability.
+5. The visitor attaches the bank-transfer receipt and sends the message. Core Club manually verifies payment before confirming membership.
 
 Form details are held in React state and are not saved by the website. Entering details or reaching the payment step does not reserve a membership. The application has no payment gateway, automatic payment verification, or membership database.
 
@@ -213,7 +213,6 @@ The repository uses the standard Next.js build output and is not configured for 
 - Coach profile cards are hidden until verified profiles are supplied. Their links target `/trainers/[slug]`, but trainer detail routes are not currently implemented.
 - Testimonial rendering is available and remains hidden until verified member quotes are supplied.
 - The wide-screen depth rail displays static section labels; active-section scroll tracking is still a source TODO.
-- Founding-member availability is communicated through content and manual verification. There is no live inventory counter.
 
 ## Contributing
 

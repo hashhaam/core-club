@@ -26,7 +26,8 @@ export function Reveal({
   const reducedMotion = useReducedMotion();
   const props = {
     className: `focus-within:opacity-100! focus-within:transform-none! motion-reduce:opacity-100! motion-reduce:transform-none! ${className ?? ""}`,
-    initial: reducedMotion ? false : hidden,
+    // The reduced-motion CSS makes content visible while keeping hydration styles stable.
+    initial: hidden,
     animate: reducedMotion ? visible : undefined,
     whileInView: reducedMotion ? undefined : visible,
     viewport,

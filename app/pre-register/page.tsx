@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PreRegistrationForm } from "@/components/pre-register/pre-registration-form";
-import { memberships } from "@/content/memberships";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/pre-register" },
-  title: "Founding Member Pre-Booking",
+  title: "Membership Registration",
   description:
-    "Pre-register for a Core Club founding membership in Faisalabad. Review your plan and send payment confirmation for manual verification.",
+    "Choose a Core Club membership in Faisalabad, pay by bank transfer, and send your receipt on WhatsApp for manual verification.",
 };
 
 export default function PreRegisterPage() {
@@ -25,15 +24,12 @@ export default function PreRegisterPage() {
 
           <header className="mt-10 border-b border-hairline-strong pb-9 sm:mt-14">
             <p className="t-eyebrow text-gold-lift">
-              FOUNDING MEMBERS / PRE-BOOKING
+              MEMBERSHIP REGISTRATION
             </p>
-            <h1 className="t-h2 headline-solid mt-6">Join The Core</h1>
+            <h1 className="t-h2 headline-solid mt-6">Join the Club</h1>
             <p className="t-body mt-5 max-w-[52ch] text-titanium">
-              Choose your membership, enter your details and complete your
-              payment for manual verification.
-            </p>
-            <p className="t-small mt-5 text-muted">
-              Pre-booking is now open for the first {memberships.foundingMemberLimit} members.
+              Choose a plan and enter your details. Pay by bank transfer, then
+              send your receipt on WhatsApp for Core Club to verify.
             </p>
           </header>
 

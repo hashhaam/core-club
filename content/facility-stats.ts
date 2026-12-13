@@ -1,6 +1,7 @@
 export type FacilityStat = {
   value: string;
   label: string;
+  icon: "maximize" | "users" | "trending-up" | "clock";
 };
 
 export type FacilityStats = {
@@ -9,14 +10,12 @@ export type FacilityStats = {
 };
 
 export const facilityStats: FacilityStats = {
-  // The floor area is two kanals (10,890 sq ft) on the plaza's second floor.
-  // The equipment-station count was replaced because no verified station
-  // figure exists. 19 hours is derived from the confirmed 06:00–01:00 schedule.
   stats: [
-    { value: "2", label: "Kanals" },
-    { value: "10", label: "Coaching Staff" },
-    { value: "19", label: "Hours Daily" },
-    { value: "7", label: "Days Each Week" },
+    { value: "10,900+", label: "SQ. FT. OF TRAINING SPACE", icon: "maximize" },
+    { value: "9+", label: "FITNESS COACHES", icon: "users" },
+    // Registrations during November 2026, the club's first month.
+    { value: "450+", label: "FIRST-MONTH REGISTRATIONS", icon: "trending-up" },
+    { value: "19", label: "HOURS OPEN DAILY", icon: "clock" },
   ],
   verified: true,
 };

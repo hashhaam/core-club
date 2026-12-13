@@ -106,9 +106,11 @@ export function TheClub() {
           <Reveal>
             <span aria-hidden="true" className="mx-auto mb-8 block h-[3px] w-12 bg-gold" />
             <h2 className="t-h2 headline-solid mx-auto max-w-[18ch]">Built From The Core</h2>
-            <p className="t-small mx-auto mt-6 max-w-[52ch] text-titanium">{site.preLaunch.supportingLine}</p>
+            <p className="t-small mx-auto mt-6 max-w-[52ch] text-titanium">
+              Choose a plan to start your membership registration.
+            </p>
             <Button variant="primary" href="/pre-register" className="mt-9">
-              {site.preLaunch.heroPrimaryLabel}
+              {site.membershipCtaLabel}
             </Button>
           </Reveal>
         </div>

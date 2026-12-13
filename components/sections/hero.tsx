@@ -29,7 +29,7 @@ export function Hero() {
 
       <div className="container-cc relative z-[var(--z-content)]">
         <div className="fade-up mb-5">
-          <p className="t-eyebrow text-titanium">CORE CLUB / D GROUND, FAISALABAD</p>
+          <p className="t-eyebrow text-titanium">A HIGHER STANDARD OF FITNESS</p>
         </div>
 
         <h1 className="t-hero max-w-[20ch]">
@@ -45,19 +45,16 @@ export function Hero() {
         <div className="fade-up fade-up-delay-240 mt-7">
           <div className="flex flex-wrap gap-4">
             <Button variant="primary" href="/pre-register">
-              {site.preLaunch.heroPrimaryLabel}
+              {site.membershipCtaLabel}
             </Button>
             <Button
               variant="secondary"
               href="/#strength-floor"
               className="border-red-lift! bg-[rgba(181,43,50,0.10)]! text-core-white! hover:bg-[rgba(181,43,50,0.20)]!"
             >
-              {site.preLaunch.heroSecondaryLabel}
+              {site.heroSecondaryLabel}
             </Button>
           </div>
-          <p className="t-small mt-4 font-semibold leading-relaxed text-core-white">
-            {site.preLaunch.supportingLine}
-          </p>
         </div>
       </div>
 

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { location } from "@/content/location";
-import { memberships } from "@/content/memberships";
+import { formatMembershipPrice, memberships } from "@/content/memberships";
 
 type Details = {
   fullName: string;
@@ -24,14 +24,8 @@ const paymentDetails = {
   branch: "D GROUND, FAISALABAD",
 } as const;
 
-const numberFormatter = new Intl.NumberFormat("en-PK");
-
 const inputClasses =
   "mt-2 block w-full min-w-0 rounded-cc-sm border bg-surface-2 px-4 py-3 text-core-white placeholder:text-muted focus:border-gold";
-
-function formatPrice(amount: number): string {
-  return `${memberships.currency} ${numberFormatter.format(amount)}`;
-}
 
 function validate(details: Details): Errors {
   const errors: Errors = {};
@@ -133,19 +127,25 @@ export function PreRegistrationForm() {
   const planLabel = selectedPlan
     ? `${selectedPlan.durationMonths} ${selectedPlan.durationMonths === 1 ? "Month" : "Months"}`
     : "";
+  const registrationFee = memberships.registrationFee;
+  const registrationFeeLabel = registrationFee.current === 0
+    ? "FREE"
+    : formatMembershipPrice(registrationFee.current);
+  const totalPayable = selectedPlan ? selectedPlan.discountedPrice + registrationFee.current : 0;
+  const totalLabel = formatMembershipPrice(totalPayable);
   const whatsappMessage = selectedPlan
     ? [
         "Hello Core Club,",
         "",
-        "I would like to complete my Founding Member pre-booking.",
+        "Please verify my bank transfer for my membership registration.",
         "",
         `Name: ${details.fullName}`,
         `Phone: ${details.phone}`,
         `Email: ${details.email}`,
         `Plan: ${planLabel}`,
-        `Amount: ${formatPrice(selectedPlan.foundingPrice)}`,
+        `Amount: ${totalLabel}`,
         "",
-        "I have made the payment and will attach the payment confirmation screenshot here.",
+        "I have made the payment and will attach my bank-transfer receipt here.",
       ].join("\n")
     : "";
   const whatsappHref = `https://wa.me/${location.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(whatsappMessage)}`;
@@ -161,11 +161,10 @@ export function PreRegistrationForm() {
             tabIndex={-1}
             className="t-h3 mt-4 text-core-white"
           >
-            Complete Your Pre-Booking
+            Pay by Bank Transfer
           </h2>
           <p className="t-body mt-4 max-w-[52ch] text-titanium">
-            Review your details, make the payment, then send your confirmation
-            on WhatsApp.
+            Review your details and transfer the total to the account below.
           </p>
 
           <dl className="mt-8 grid gap-5 border-y border-hairline-strong py-6 sm:grid-cols-2 sm:gap-8">
@@ -174,9 +173,9 @@ export function PreRegistrationForm() {
               <dd className="t-h3 mt-2 text-core-white">{planLabel}</dd>
             </div>
             <div className="min-w-0">
-              <dt className="t-small text-gold-lift">Amount to pay</dt>
+              <dt className="t-small text-gold-lift">Total payable</dt>
               <dd className="t-stat mt-2 break-words text-[clamp(2rem,4vw,3rem)]! text-core-white">
-                {formatPrice(selectedPlan.foundingPrice)}
+                {totalLabel}
               </dd>
             </div>
           </dl>
@@ -200,7 +199,7 @@ export function PreRegistrationForm() {
           </div>
 
           <div className="mt-8 border-t border-hairline-strong pt-8">
-            <h3 className="t-eyebrow text-muted">PAYMENT DETAILS</h3>
+            <h3 className="t-eyebrow text-muted">BANK TRANSFER DETAILS</h3>
             <dl className="mt-5 divide-y divide-hairline-strong">
               <div className="py-4 first:pt-0">
                 <dt className="t-small text-muted">Account Name</dt>
@@ -255,36 +254,24 @@ export function PreRegistrationForm() {
           <div className="mt-8 flex flex-wrap items-baseline justify-between gap-3 rounded-cc-sm border border-hairline-strong bg-surface-2 p-5 sm:p-6">
             <div>
               <p className="t-eyebrow text-muted">REGISTRATION FEE</p>
-              <p className="t-small t-tabular mt-2 text-titanium">
-                Regular: {formatPrice(memberships.registrationFee.regular)}
+              <p className="t-small t-tabular mt-2 text-muted">
+                <s>{formatMembershipPrice(registrationFee.regular)}</s>
               </p>
             </div>
             <div className="text-left sm:text-right">
               <p className="t-h3 text-gold-lift">
-                {memberships.registrationFee.founding === 0
-                  ? "FREE"
-                  : formatPrice(memberships.registrationFee.founding)}
-              </p>
-              <p className="t-small text-titanium">
-                For the first {memberships.foundingMemberLimit} founding members
+                {registrationFeeLabel}
               </p>
             </div>
           </div>
 
-          <p className="t-body mt-8 text-core-white">
-            Make the payment for your selected membership, then send the payment
-            confirmation to Core Club on WhatsApp for verification.
-          </p>
-          <p className="t-small mt-4 border-l-2 border-gold pl-4 text-titanium">
-            Entering your details does not reserve or confirm a membership. Your
-            founding-member place is confirmed only after Core Club verifies
-            your payment, subject to availability among the first{" "}
-            {memberships.foundingMemberLimit} members.
+          <p className="t-small mt-8 border-l-2 border-gold pl-4 text-titanium">
+            Core Club confirms your membership after manually verifying your bank transfer.
           </p>
 
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
             <Button href={whatsappHref} variant="primary">
-              SEND PAYMENT CONFIRMATION
+              OPEN WHATSAPP
             </Button>
             <Button
               type="button"
@@ -295,8 +282,7 @@ export function PreRegistrationForm() {
             </Button>
           </div>
           <p className="t-small mt-4 text-muted">
-            Attach your payment confirmation screenshot yourself after WhatsApp
-            opens.
+            After paying, open WhatsApp, attach your bank-transfer receipt, and send the message.
           </p>
         </div>
       </section>
@@ -320,7 +306,7 @@ export function PreRegistrationForm() {
           Your Details
         </h2>
         <p className="t-body mt-4 text-titanium">
-          Enter the information we’ll include in your payment confirmation
+          Enter the information we’ll include in your payment verification
           message.
         </p>
 
@@ -426,8 +412,15 @@ export function PreRegistrationForm() {
                   />
                   <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                     <span className="font-semibold text-core-white">{duration}</span>
-                    <span className="t-small t-tabular text-gold-lift">
-                      {formatPrice(plan.foundingPrice)}
+                    <span className="flex flex-wrap items-baseline gap-x-2 t-tabular">
+                      <s className="t-caption text-muted">
+                        <span className="sr-only">Original price </span>
+                        {formatMembershipPrice(plan.regularPrice)}
+                      </s>
+                      <strong className="t-small font-semibold text-gold-lift">
+                        <span className="sr-only">Membership total </span>
+                        {formatMembershipPrice(plan.discountedPrice)}
+                      </strong>
                     </span>
                   </span>
                 </label>
@@ -439,6 +432,11 @@ export function PreRegistrationForm() {
               {errors.planSlug}
             </p>
           )}
+          <p className="t-small mt-4 flex flex-wrap items-baseline gap-x-2 text-titanium">
+            <span>Registration fee</span>
+            <s className="t-tabular text-muted">{formatMembershipPrice(registrationFee.regular)}</s>
+            <strong className="text-gold-lift">{registrationFeeLabel}</strong>
+          </p>
         </fieldset>
 
         <div className="mt-8 border-t border-hairline-strong pt-8">
@@ -446,8 +444,7 @@ export function PreRegistrationForm() {
             CONTINUE TO PAYMENT
           </Button>
           <p className="t-small mt-4 max-w-[65ch] text-muted">
-            Your details prepare the WhatsApp verification message. This website
-            does not save this form in the current pre-booking flow.
+            Your details are held on this page to prepare the WhatsApp verification message.
           </p>
         </div>
       </form>
