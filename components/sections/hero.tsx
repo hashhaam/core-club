@@ -21,7 +21,11 @@ export function Hero() {
       <HeroVideo />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-linear-to-b from-core-black/75 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-48"
+        style={{
+          backgroundImage:
+            "linear-gradient(to bottom, rgba(11,11,13,0.85) 0, rgba(11,11,13,0.7) 5rem, transparent 100%)",
+        }}
       />
 
       <div className="hero-copy relative z-[var(--z-content)] w-full">
