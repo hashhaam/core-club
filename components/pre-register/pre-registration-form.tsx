@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -51,13 +52,21 @@ function validate(details: Details): Errors {
   return errors;
 }
 
-export function PreRegistrationForm() {
+/** Preselects the plan from links such as /pre-register?plan=3-months. */
+export function PreRegistrationFormFromUrl() {
+  const requested = useSearchParams().get("plan");
+  const plan = memberships.plans.find(({ slug }) => slug === requested);
+
+  return <PreRegistrationForm key={plan?.slug} initialPlanSlug={plan?.slug} />;
+}
+
+export function PreRegistrationForm({ initialPlanSlug = "" }: { initialPlanSlug?: string }) {
   const [step, setStep] = useState<"details" | "payment">("details");
   const [details, setDetails] = useState<Details>({
     fullName: "",
     phone: "",
     email: "",
-    planSlug: "",
+    planSlug: initialPlanSlug,
   });
   const [errors, setErrors] = useState<Errors>({});
   const [copiedField, setCopiedField] = useState<CopyField | null>(null);

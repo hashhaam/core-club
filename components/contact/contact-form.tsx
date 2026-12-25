@@ -10,6 +10,7 @@ const enquiryTypes = [
   "Coaching",
   "Facilities",
   "Women's Hours",
+  "Diet Plan",
   "Physiotherapy",
   "Other",
 ] as const;

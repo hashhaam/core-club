@@ -1,12 +1,64 @@
 import Image from "next/image";
-import Link from "next/link";
 
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
-import { coaches } from "@/content/coaches";
+import { OutlineIcon } from "@/components/ui/outline-icon";
+import { coaches, placeholderCoaches, type Coach } from "@/content/coaches";
+
+function CoachCard({ coach, delay }: { coach: Coach; delay: number }) {
+  return (
+    <Reveal
+      as="li"
+      delay={delay}
+      className="group w-[76%] flex-none snap-start overflow-hidden rounded-cc-md border border-hairline-strong bg-surface-1 sm:w-auto"
+    >
+      <div className="relative aspect-[4/5] overflow-hidden bg-surface-2">
+        {coach.portrait ? (
+          <Image
+            src={coach.portrait}
+            alt={`${coach.name}, ${coach.role} at Core Club`}
+            fill
+            sizes="(max-width: 639px) 76vw, (max-width: 1023px) 50vw, 300px"
+            className="object-cover object-top transition-transform duration-[var(--cc-dur-slow)] ease-[var(--ease-cc)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+        ) : (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 flex items-end justify-center bg-[radial-gradient(circle_at_50%_30%,rgba(185,190,198,0.16),transparent_62%)]"
+          >
+            <svg viewBox="0 0 200 220" className="w-[78%] text-graphite" fill="currentColor">
+              <circle cx="100" cy="72" r="40" />
+              <path d="M12 220c0-56 38-90 88-90s88 34 88 90Z" />
+            </svg>
+          </div>
+        )}
+      </div>
+      <div className="p-5">
+        <p className="t-eyebrow text-[11px]! leading-snug! tracking-[0.14em]! text-gold-lift">{coach.role}</p>
+        <h3 className="t-h3 mt-2.5 text-[clamp(20px,1.8vw,23px)]! text-core-white">{coach.name}</h3>
+        <p className="t-small mt-3 flex items-start gap-2.5 text-titanium">
+          <OutlineIcon name="check" className="mt-[3px] size-4 shrink-0 text-gold" />
+          {coach.credential}
+        </p>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {coach.specialities.map((speciality, index) => (
+            <li
+              key={`${speciality}-${index}`}
+              className="t-caption rounded-full border border-hairline-strong px-3 py-1 text-titanium"
+            >
+              {speciality}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Reveal>
+  );
+}
 
 export function Coaching() {
-  const hasVerifiedProfiles = coaches.verified && coaches.list.length > 0;
+  // Placeholders are for local work and Vercel previews. The live site skips them.
+  const isLiveSite = process.env.VERCEL_ENV === "production";
+  const profiles = coaches.length > 0 ? coaches : isLiveSite ? [] : placeholderCoaches;
 
   return (
     <section
@@ -33,54 +85,12 @@ export function Coaching() {
           </Button>
         </Reveal>
 
-        {hasVerifiedProfiles && (
-          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {coaches.list.map((coach) => (
-              <Link
-                key={coach.slug}
-                href={`/trainers/${coach.slug}`}
-                className="block rounded-cc-md"
-              >
-                <article className="group relative overflow-hidden rounded-cc-md bg-surface-2">
-                  <div
-                    aria-hidden="true"
-                    className="absolute top-0 left-0 z-10 h-px w-0 bg-gold transition-[width] duration-[var(--cc-dur)] ease-[var(--ease-cc)] group-hover:w-full"
-                  />
-
-                  <div className="relative aspect-[4/5] overflow-hidden transition-transform duration-[var(--cc-dur)] group-hover:-translate-y-1">
-                    {coach.portrait ? (
-                      <Image
-                        src={coach.portrait}
-                        alt={coach.name}
-                        fill
-                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                        className="object-cover grayscale group-hover:grayscale-[0.6] transition-[filter] duration-[var(--cc-dur)]"
-                      />
-                    ) : (
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-surface-2"
-                        style={{
-                          backgroundImage:
-                            "repeating-linear-gradient(135deg, rgba(185,190,198,0.04) 0px, rgba(185,190,198,0.04) 1px, transparent 1px, transparent 12px)",
-                        }}
-                      />
-                    )}
-                  </div>
-
-                  <div className="p-6">
-                    <h3 className="t-h3 text-core-white">{coach.name}</h3>
-                    <p className="t-caption mt-4 font-display! text-[11px]! font-semibold! tracking-[0.28em]! uppercase text-gold">
-                      {coach.specialisation}
-                    </p>
-                    <p className="t-small mt-2 truncate text-muted">
-                      {coach.credential}
-                    </p>
-                  </div>
-                </article>
-              </Link>
+        {profiles.length > 0 && (
+          <ul className="scrollbar-hide mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto sm:grid sm:grid-cols-2 lg:grid-cols-4">
+            {profiles.map((coach, index) => (
+              <CoachCard key={coach.slug} coach={coach} delay={(index % 4) * 0.06} />
             ))}
-          </div>
+          </ul>
         )}
 
         <Reveal className="mt-10 rounded-[16px] border border-hairline-strong bg-surface-1 p-6 sm:mt-12 sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-12">

@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 
-import { PreRegistrationForm } from "@/components/pre-register/pre-registration-form";
+import {
+  PreRegistrationForm,
+  PreRegistrationFormFromUrl,
+} from "@/components/pre-register/pre-registration-form";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/pre-register" },
@@ -33,7 +37,9 @@ export default function PreRegisterPage() {
             </p>
           </header>
 
-          <PreRegistrationForm />
+          <Suspense fallback={<PreRegistrationForm />}>
+            <PreRegistrationFormFromUrl />
+          </Suspense>
         </div>
       </div>
     </div>

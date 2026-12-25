@@ -190,8 +190,8 @@ export function Equipment() {
             <span aria-hidden="true" className="absolute left-0 top-1 h-12 w-[3px] bg-core-red" />
             <h2 className="t-h2 max-w-[16ch] text-core-white">Built for serious training.</h2>
             <p className="t-body mt-4 max-w-[42ch] text-titanium">
-              Panatta equipment sits alongside dedicated free-weight and machine
-              zones across the strength floor.
+              Train on equipment from Panatta, the Italian strength-equipment
+              manufacturer.
             </p>
           </div>
         </Reveal>

@@ -2,7 +2,7 @@
 
 **Built From The Core.**
 
-A responsive marketing and membership registration website for Core Club, a performance-focused gym in D Ground, Faisalabad, Pakistan. The site introduces the club's training spaces, facilities, coaching, membership options, and women's hours, with WhatsApp flows for enquiries and payment verification.
+A responsive marketing and membership registration website for Core Club, a performance-focused gym in D Ground, Faisalabad, Pakistan. The site introduces the club's training spaces, facilities, coaching, nutrition, membership options, and gym timings, with WhatsApp flows for enquiries and payment verification.
 
 [Website](https://coreclub.pk) · [Repository](https://github.com/hashhaam/core-club)
 
@@ -30,10 +30,11 @@ Visitors can compare the current membership plans, choose a term, and send their
 
 ## Features
 
-- **Club presentation:** Full-screen hero with real club video and a poster-image fallback, facility statistics, equipment showcase, and dedicated sections for coaching, physiotherapy, and location information.
-- **Training spaces:** Six illustrated zones covering free weights, machines, functional training, cardio, yoga, and recovery.
-- **Facilities and amenities:** Grouped information for nutrition, wellness, classes, lockers, and club services.
-- **Membership comparison:** Original and discounted totals for one-, three-, six-, and twelve-month plans, with the current registration fee waiver.
+- **Club presentation:** Full-screen hero with real club video and a poster-image fallback, facility statistics, equipment showcase, and dedicated sections for coaching, physiotherapy, the in-house dietitian, gym timings, and location information.
+- **Club zones:** Four real-photo cards covering free weights, machines, cardio, and yoga and functional training.
+- **Animated statistics:** Club figures count up once when they scroll into view, and show their final value immediately for reduced-motion users.
+- **Facilities and amenities:** A photo grid for the café, steam room, ice bath, massage chairs, fuel bar, lockers, and biometric entry, plus classes and an icon list of club services.
+- **Membership comparison:** Original and discounted totals for one-, three-, six-, and twelve-month plans, the savings on each, and one list of what every plan includes. Each plan button opens registration with that plan preselected (`/pre-register?plan=3-months`).
 - **Registration flow:** Validated member details, plan selection, bank-transfer instructions, copyable bank details, and a prepared WhatsApp verification message.
 - **Contact experience:** Enquiry form, telephone and WhatsApp links, social profiles, Google Maps embed, and directions.
 - **Responsive navigation:** Fixed header, desktop links, mobile menu, and a back-to-top control.
@@ -109,13 +110,13 @@ There is currently no automated test suite or `test` script. Run linting separat
 
 | Route | Description |
 | --- | --- |
-| `/` | Club overview, training zones, facilities, equipment, coaching, memberships, women's hours, and location |
+| `/` | Club overview, training zones, facilities, equipment, coaching, nutrition, memberships, gym timings, and location |
 | `/pre-register` | Two-step membership registration and payment verification flow |
 | `/contact` | Contact information, enquiry form, opening hours, social links, and map |
 
-Homepage sections use anchor links such as `/#strength-floor`, `/#facilities`, `/#coaching`, `/#membership`, `/#womens-hours`, and `/#the-club`.
+Homepage sections use anchor links such as `/#strength-floor`, `/#facilities`, `/#coaching`, `/#nutrition`, `/#membership`, `/#timings`, and `/#the-club`. The older `/#womens-hours` link still works.
 
-The shared root layout provides navigation, footer, analytics, and global interface elements. Custom loading, error, and not-found views are defined in `app/`.
+The shared root layout provides navigation, footer, analytics, and global interface elements. Custom error and not-found views are defined in `app/`.
 
 ## Project structure
 
@@ -129,7 +130,6 @@ core-club/
 │   ├── fonts.ts                  # Archivo and Inter configuration
 │   ├── globals.css               # Theme, typography, layout, and motion styles
 │   ├── error.tsx                 # Error recovery view
-│   ├── loading.tsx               # Loading state
 │   └── not-found.tsx             # 404 view
 ├── components/
 │   ├── contact/                  # Enquiry form
@@ -159,16 +159,17 @@ The `content/` directory contains the main editable business data.
 | File | Content |
 | --- | --- |
 | `content/site.ts` | Brand information, site URL, navigation, social links, and CTA labels |
-| `content/memberships.ts` | Membership durations, original and discounted prices, and registration fees |
+| `content/memberships.ts` | Membership durations, prices, registration fee, and the list of what every plan includes |
 | `content/location.ts` | Address, telephone numbers, WhatsApp number, and map coordinates |
 | `content/hours.ts` | Daily opening hours and mixed / women-only time segments |
-| `content/amenities.ts` | Facility groups, descriptions, and service notes |
-| `content/zones.ts` | Training-zone names, descriptions, and image paths |
+| `content/amenities.ts` | Facility photo tiles, classes, and club services with their icons |
+| `content/zones.ts` | Club-zone names, descriptions, image paths, alt text, and crop position |
 | `content/facility-stats.ts` | Club statistics displayed near the top of the homepage |
-| `content/coaches.ts` | Coach profiles and publication flag |
+| `content/coaches.ts` | Coach profiles and the placeholder cards shown outside production |
+| `content/dietitian.ts` | Dietitian profile, services, and consultation hours |
 | `content/testimonials.ts` | Member testimonials and publication flag |
 
-Several components use `verified` flags to control whether content is displayed. Coach profiles and testimonials currently have empty lists and `verified: false`.
+Several components use `verified` flags to control whether content is displayed. Testimonials currently have an empty list and `verified: false`.
 
 Design tokens, typography utilities, spacing, and motion styles live in `app/globals.css`. Fonts are configured in `app/fonts.ts`, and static assets are served from `public/`. Next.js image output is configured for AVIF and WebP in `next.config.ts`.
 
@@ -211,8 +212,8 @@ The repository uses the standard Next.js build output and is not configured for 
 ## Current implementation notes
 
 - The homepage hero uses real club video, with a poster image as the fallback when the video is not loaded or cannot play.
-- Training-zone and women's-hours images are marked in the source as temporary generated concept art awaiting real club photography.
-- Coach profile cards are hidden until verified profiles are supplied. Their links target `/trainers/[slug]`, but trainer detail routes are not currently implemented.
+- The steam room and ice bath tiles use free Unsplash photos (by Dominik Neuner and Alex He) and carry a "Representative image" label. When real photos are ready, replace the files in `public/images/facilities/` and remove `representative: true` in `content/amenities.ts`.
+- Coach cards show placeholders locally and on Vercel previews. The live site hides them until real profiles are added to `content/coaches.ts`.
 - Testimonial rendering is available and remains hidden until verified member quotes are supplied.
 
 ## Contributing

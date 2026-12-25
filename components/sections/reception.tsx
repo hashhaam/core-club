@@ -1,5 +1,6 @@
 import { facilityStats } from "@/content/facility-stats";
 import { Reveal } from "@/components/motion/reveal";
+import { CountUp } from "@/components/ui/count-up";
 import { OutlineIcon } from "@/components/ui/outline-icon";
 
 export function Reception() {
@@ -18,9 +19,8 @@ export function Reception() {
             A performance club built for focused training.
           </h2>
           <p className="t-body mt-5 max-w-[62ch] text-muted">
-            Train across dedicated strength, cardio, functional, yoga and recovery
-            spaces, with coaching available when you need more structure.
-            Open seven days a week.
+            Strength, conditioning and recovery under one roof, open seven days a
+            week.
           </p>
         </Reveal>
 
@@ -42,7 +42,7 @@ export function Reception() {
                   <dd className="order-first flex flex-col gap-3">
                     <OutlineIcon name={stat.icon} className="size-6 text-gold" />
                     <span className="t-stat reception-stat text-[clamp(28px,9vw,42px)]! text-core-white sm:text-[clamp(42px,5vw,62px)]!">
-                      {stat.value}
+                      <CountUp value={stat.value} delay={index * 0.1} />
                     </span>
                   </dd>
                 </Reveal>

@@ -1,96 +1,118 @@
-export type Amenity = {
+export type FacilityTile = {
   slug: string;
   name: string;
-  description?: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  /** CSS object-position, for photos whose subject sits off centre. */
+  imagePosition?: string;
+  /** Stock photo standing in until the club has its own. Shows a small label. */
+  representative?: boolean;
+  size: "feature" | "wide" | "standard";
 };
 
-export type AmenityGroup = {
-  slug: string;
-  name: string;
-  items: Amenity[];
-  note?: string;
-};
+export type ServiceIcon =
+  | "shower"
+  | "smartphone"
+  | "towel"
+  | "parking"
+  | "power"
+  | "speaker"
+  | "wifi"
+  | "snowflake";
 
 export type Amenities = {
-  groups: AmenityGroup[];
+  tiles: FacilityTile[];
+  classes: { names: string[]; note: string };
+  services: Array<{ name: string; icon: ServiceIcon }>;
   verified: boolean;
 };
 
+/**
+ * Training areas live in content/zones.ts, physiotherapy in the coaching
+ * section and diet plans in content/dietitian.ts. Keep each item in one place.
+ */
 export const amenities: Amenities = {
-  groups: [
+  tiles: [
     {
-      slug: "fuel-nutrition",
-      name: "Fuel & Nutrition",
-      items: [
-        {
-          slug: "fuel-bar",
-          name: "Premium Fuel Bar",
-          description: "Protein, creatine, pre-workout and selected nutrition essentials.",
-        },
-        {
-          slug: "cafe-seating",
-          name: "Café Seating",
-          description: "A sitting area alongside the Fuel Bar.",
-        },
-        {
-          slug: "nutrition-consultation",
-          name: "Nutrition Consultation",
-          description: "Nutrition consultation and custom diet-plan support.",
-        },
-      ],
+      slug: "cafe",
+      name: "Café Seating",
+      description: "Slow down before or after your session.",
+      image: "/images/facilities/cafe.webp",
+      imageAlt: "Café tables in front of a brick wall with the illuminated Core Club sign",
+      imagePosition: "0% 30%",
+      size: "feature",
     },
     {
-      slug: "recovery-wellness",
-      name: "Recovery & Wellness",
-      items: [
-        { slug: "steam", name: "Steam" },
-        { slug: "ice-bath", name: "Ice Bath" },
-        {
-          slug: "massage-chairs",
-          name: "Massage Chairs",
-          description: "Two massage chairs are available.",
-        },
-        {
-          slug: "physiotherapy",
-          name: "In-house Physiotherapy",
-          description: "On-site physiotherapy consultations are available.",
-        },
-      ],
+      slug: "steam",
+      name: "Steam Room",
+      description: "Heat to loosen up once the work is done.",
+      image: "/images/facilities/steam-room.webp",
+      imageAlt: "",
+      imagePosition: "50% 38%",
+      representative: true,
+      size: "wide",
     },
     {
-      slug: "classes-movement",
-      name: "Classes & Movement",
-      items: [
-        { slug: "yoga", name: "Yoga" },
-        { slug: "zumba", name: "Zumba" },
-        { slug: "karate", name: "Karate" },
-      ],
-      note: "Ask the team for the current class schedule.",
+      slug: "ice-bath",
+      name: "Ice Bath",
+      description: "Included with 6 and 12-month plans.",
+      image: "/images/facilities/ice-bath.webp",
+      imageAlt: "",
+      imagePosition: "50% 70%",
+      representative: true,
+      size: "standard",
     },
     {
-      slug: "club-convenience",
-      name: "Club Convenience",
-      items: [
-        { slug: "public-lockers", name: "Public Lockers" },
-        {
-          slug: "executive-lockers",
-          name: "Executive Lockers",
-          description: "Dedicated locker allocation available for a separate Rs. 2,000 fee.",
-        },
-        {
-          slug: "member-app",
-          name: "Member App",
-          description: "Member app access for account and club information.",
-        },
-        { slug: "air-conditioned", name: "Fully Air Conditioned" },
-        { slug: "biometric-entry", name: "Biometric Face-Recognition Entry" },
-        { slug: "towel-service", name: "Hygienic Towel Service" },
-        { slug: "parking", name: "Plaza Parking" },
-        { slug: "power-backup", name: "Full Power Backup" },
-        { slug: "sound-system", name: "JBL Sound System" },
-        { slug: "wifi", name: "WiFi" },
-      ],
+      slug: "massage-chairs",
+      name: "Massage Chairs",
+      description: "Two chairs to unwind after training.",
+      image: "/images/facilities/massage-chairs.webp",
+      imageAlt: "Two massage chairs beside a frosted glass wall",
+      imagePosition: "35% 50%",
+      size: "standard",
     },
+    {
+      slug: "fuel-bar",
+      name: "Fuel Bar",
+      description: "Protein, creatine and pre-workout.",
+      image: "/images/facilities/fuel-bar.webp",
+      imageAlt: "Lit supplement shelves behind the marble reception counter",
+      imagePosition: "45% 60%",
+      size: "standard",
+    },
+    {
+      slug: "lockers",
+      name: "Lockers",
+      description: "Public lockers. Executive lockers cost a separate Rs. 2,000.",
+      image: "/images/facilities/locker-room.webp",
+      imageAlt: "Backlit mirror above three basins, with lockers reflected behind",
+      imagePosition: "50% 40%",
+      size: "standard",
+    },
+    {
+      slug: "biometric-entry",
+      name: "Biometric Entry",
+      description: "Face recognition at the turnstile.",
+      image: "/images/facilities/biometric-entry.webp",
+      imageAlt: "Biometric access terminal mounted on an entry turnstile",
+      imagePosition: "52% 30%",
+      size: "standard",
+    },
+  ],
+  classes: {
+    names: ["Yoga", "Zumba", "Karate"],
+    note: "Ask the team for the current schedule.",
+  },
+  services: [
+    { name: "Showers & Changing Rooms", icon: "shower" },
+    { name: "Member App", icon: "smartphone" },
+    { name: "Hygienic Towel Service", icon: "towel" },
+    { name: "Plaza Parking", icon: "parking" },
+    { name: "Full Power Backup", icon: "power" },
+    { name: "JBL Sound System", icon: "speaker" },
+    { name: "WiFi", icon: "wifi" },
+    { name: "Fully Air Conditioned", icon: "snowflake" },
   ],
   verified: true,
 };

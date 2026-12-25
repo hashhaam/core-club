@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 
 import { Reveal } from "@/components/motion/reveal";
@@ -8,17 +6,17 @@ import { zones } from "@/content/zones";
 
 export function StrengthFloor() {
   return (
-    <section id="strength-floor" className="section-cc bg-core-black">
+    <section id="strength-floor" className="section-cc scroll-mt-8 bg-core-black lg:scroll-mt-0">
       <div className="container-cc">
         <Reveal>
-          <p className="t-eyebrow text-red-lift">STRENGTH FLOOR</p>
+          <p className="t-eyebrow text-red-lift">CLUB ZONES</p>
         </Reveal>
 
         <div
           role="region"
-          aria-label="Training zones"
+          aria-label="Club zones"
           tabIndex={0}
-          className="scrollbar-hide mt-8 flex flex-col gap-6 lg:overflow-x-auto lg:snap-x lg:snap-mandatory lg:scroll-pl-6 lg:flex-row"
+          className="scrollbar-hide mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto sm:grid sm:grid-cols-2 lg:grid-cols-4"
         >
           {zones.map((zone, index) => (
             <Reveal
@@ -26,16 +24,16 @@ export function StrengthFloor() {
               key={zone.slug}
               tabIndex={0}
               delay={(index % 3) * 0.06}
-              className="relative aspect-[16/11] w-full overflow-hidden rounded-[16px] border border-hairline-strong bg-surface-2 lg:h-[560px] lg:w-[420px] lg:flex-none lg:snap-start lg:aspect-auto"
+              className="relative aspect-[3/4] w-[82%] flex-none snap-start overflow-hidden rounded-[16px] border border-hairline-strong bg-surface-2 sm:w-auto lg:aspect-[3/5]"
             >
-              {/* TODO: replace each temporary generated concept image with real zone photography before launch. */}
               {zone.image ? (
                 <Image
                   src={zone.image}
-                  alt=""
+                  alt={zone.imageAlt}
                   fill
-                  sizes="(max-width: 1023px) 100vw, 420px"
+                  sizes="(max-width: 639px) 78vw, (max-width: 1023px) 50vw, 480px"
                   className="object-cover"
+                  style={{ objectPosition: zone.imagePosition }}
                 />
               ) : (
                 <div
@@ -52,7 +50,7 @@ export function StrengthFloor() {
                 className="pointer-events-none absolute inset-0"
                 style={{
                   backgroundImage:
-                    "linear-gradient(to top, #0B0B0D 8%, transparent 62%)",
+                    "linear-gradient(to top, #0B0B0D 8%, rgba(11, 11, 13, 0.78) 26%, transparent 58%)",
                 }}
               />
               <div className="absolute inset-x-0 bottom-0 p-6">

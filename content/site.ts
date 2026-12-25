@@ -19,7 +19,8 @@ export const site: SiteConfig = {
     { label: "Facilities", href: "/#facilities" },
     { label: "Memberships", href: "/#membership" },
     { label: "Coaching", href: "/#coaching" },
-    { label: "Women's Hours", href: "/#womens-hours" },
+    { label: "Nutrition", href: "/#nutrition" },
+    { label: "Timings", href: "/#timings" },
     { label: "Contact", href: "/contact" },
   ],
   social: [

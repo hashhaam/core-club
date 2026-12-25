@@ -1,29 +1,75 @@
-import { Reveal } from "@/components/motion/reveal";
-import { amenities, type Amenity } from "@/content/amenities";
+import Image from "next/image";
 
-function FacilityItem({
-  item,
-  compact = false,
-  spacious = false,
-  wide = false,
-}: {
-  item: Amenity;
-  compact?: boolean;
-  spacious?: boolean;
-  wide?: boolean;
-}) {
+import { Reveal } from "@/components/motion/reveal";
+import { OutlineIcon } from "@/components/ui/outline-icon";
+import { amenities, type FacilityTile } from "@/content/amenities";
+
+const tileSize: Record<FacilityTile["size"], string> = {
+  feature: "col-span-2 aspect-[4/3] sm:aspect-[16/10] lg:row-span-2 lg:aspect-auto",
+  wide: "col-span-2 aspect-[16/10] lg:aspect-auto",
+  standard: "aspect-[4/5] sm:aspect-square lg:aspect-auto",
+};
+
+const imageSizes: Record<FacilityTile["size"], string> = {
+  feature: "(max-width: 1023px) 100vw, 600px",
+  wide: "(max-width: 1023px) 100vw, 600px",
+  standard: "(max-width: 1023px) 50vw, 300px",
+};
+
+function Tile({ tile, delay }: { tile: FacilityTile; delay: number }) {
+  const large = tile.size !== "standard";
+
   return (
-    <li className={spacious ? "flex min-w-0 flex-1 items-center border-b border-hairline py-5" : wide ? "min-w-0 lg:col-span-2" : compact ? "min-w-0" : "min-w-0 py-4"}>
-      <p className={spacious ? "text-lg font-semibold text-core-white" : "text-base font-semibold leading-snug text-core-white"}>{item.name}</p>
-      {item.description && (
-        <p className="t-small mt-1 text-titanium">{item.description}</p>
+    <Reveal
+      as="li"
+      delay={delay}
+      className={`group relative min-w-0 overflow-hidden rounded-[16px] border border-hairline-strong bg-surface-2 ${tileSize[tile.size]}`}
+    >
+      <Image
+        src={tile.image}
+        alt={tile.imageAlt}
+        fill
+        sizes={imageSizes[tile.size]}
+        className="object-cover transition-transform duration-[var(--cc-dur-slow)] ease-[var(--ease-cc)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        style={{ objectPosition: tile.imagePosition }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage: large
+            ? "linear-gradient(to top, #0B0B0D 0%, rgba(11, 11, 13, 0.78) 24%, transparent 56%)"
+            : "linear-gradient(to top, #0B0B0D 0%, rgba(11, 11, 13, 0.82) 30%, transparent 64%)",
+        }}
+      />
+      {tile.representative && (
+        <p className="t-caption absolute top-3 right-3 rounded-full bg-core-black/70 px-2.5 py-1 text-[11px]! leading-none! text-titanium">
+          Representative image
+        </p>
       )}
-    </li>
+      {/* On phones, small-tile titles can wrap above the tile gradient, so the copy carries its own scrim. */}
+      <div
+        className={`absolute inset-x-0 bottom-0 ${
+          large
+            ? "p-5 sm:p-6"
+            : "p-4 max-sm:bg-[linear-gradient(to_bottom,transparent,rgba(11,11,13,0.62)_2.5rem)] max-sm:pt-10 sm:p-5"
+        }`}
+      >
+        <h3 className={`t-h3 text-core-white ${large ? "zone-title" : "text-[clamp(18px,1.7vw,21px)]!"}`}>
+          {tile.name}
+        </h3>
+        <p className={`mt-1.5 text-titanium ${large ? "t-small" : "t-caption sm:text-[13px]!"}`}>
+          {tile.description}
+        </p>
+      </div>
+    </Reveal>
   );
 }
 
 export function Facilities() {
-  if (!amenities.verified || amenities.groups.length === 0) return null;
+  if (!amenities.verified) return null;
+
+  const { tiles, classes, services } = amenities;
 
   return (
     <section id="facilities" aria-labelledby="facilities-heading" className="relative mt-20 scroll-mt-24 border-t border-hairline-strong pt-16 lg:mt-24 lg:pt-20">
@@ -31,57 +77,42 @@ export function Facilities() {
       <Reveal>
         <p className="t-eyebrow text-titanium">FACILITIES & AMENITIES</p>
         <h2 id="facilities-heading" className="t-h2 mt-5 max-w-[22ch] text-core-white">
-          Facilities that support the full session.
+          More than a training floor.
         </h2>
-        <p className="t-body mt-5 max-w-[64ch] text-titanium">
-          Fuel, recovery, classes, lockers and member services sit alongside the
-          training floor at Core Club.
-        </p>
       </Reveal>
 
-      <div className="mt-12 grid gap-5 md:grid-cols-2">
-        {amenities.groups.map((group, index) => (
-          <Reveal
-            as="article"
-            key={group.slug}
-            delay={(index % 2) * 0.08}
-            className="flex h-full min-w-0 flex-col rounded-cc-sm border border-hairline-strong bg-surface-1 p-6 sm:p-8"
-          >
-            <h3 className="t-h3 text-core-white uppercase">{group.name}</h3>
-            {group.slug === "club-convenience" ? (
-              <div className="mt-6 border-t border-hairline-strong">
-                <ul className="grid gap-x-6 gap-y-5 py-5 lg:grid-cols-2">
-                  {group.items.slice(0, 3).map((item, itemIndex) => (
-                    <FacilityItem key={item.slug} item={item} compact wide={itemIndex === 2} />
-                  ))}
-                </ul>
-                <ul className="grid gap-x-6 gap-y-4 border-t border-hairline-strong pt-5 lg:grid-cols-2">
-                  {group.items.slice(3).map((item) => (
-                    <FacilityItem key={item.slug} item={item} compact />
-                  ))}
-                </ul>
-              </div>
-            ) : group.slug === "classes-movement" ? (
-              <ul className="mt-6 flex flex-1 flex-col border-t border-hairline-strong">
-                {group.items.map((item) => (
-                  <FacilityItem key={item.slug} item={item} spacious />
-                ))}
-              </ul>
-            ) : (
-              <ul className="mt-6 divide-y divide-hairline-strong border-t border-hairline-strong">
-                {group.items.map((item) => (
-                  <FacilityItem key={item.slug} item={item} />
-                ))}
-              </ul>
-            )}
-            {group.note && (
-              <p className="t-small mt-auto border-t border-hairline-strong pt-6 text-titanium">
-                {group.note}
-              </p>
-            )}
-          </Reveal>
+      <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-12 lg:auto-rows-[290px] lg:grid-cols-4">
+        {tiles.map((tile, index) => (
+          <Tile key={tile.slug} tile={tile} delay={(index % 4) * 0.06} />
         ))}
-      </div>
+        <Reveal
+          as="li"
+          delay={0.18}
+          className="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[16px] border border-core-red/50 bg-[linear-gradient(150deg,rgba(181,43,50,0.34),rgba(181,43,50,0.06)_70%)] p-4 sm:p-5"
+        >
+          <h3 className="t-eyebrow text-titanium">CLASSES</h3>
+          <ul className="mt-4 space-y-1">
+            {classes.names.map((name) => (
+              <li key={name} className="t-h3 text-[clamp(22px,2.5vw,32px)]! text-core-white">
+                {name}
+              </li>
+            ))}
+          </ul>
+          <p className="t-caption mt-4 text-titanium sm:text-[13px]!">{classes.note}</p>
+        </Reveal>
+      </ul>
+
+      <Reveal className="mt-10 lg:mt-12">
+        <h3 className="t-eyebrow text-titanium">ALSO AT THE CLUB</h3>
+        <ul className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-[16px] border border-hairline-strong bg-hairline-strong lg:grid-cols-4">
+          {services.map((service) => (
+            <li key={service.name} className="flex min-w-0 flex-col gap-3 bg-core-black p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-5 lg:py-6">
+              <OutlineIcon name={service.icon} className="size-6 shrink-0 text-gold" />
+              <span className="t-small font-semibold! leading-snug! text-core-white">{service.name}</span>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </section>
   );
 }

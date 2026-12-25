@@ -1,18 +1,9 @@
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { hours } from "@/content/hours";
 import { location } from "@/content/location";
 import { site } from "@/content/site";
 import { testimonials } from "@/content/testimonials";
-
-function formatTime(time: string): string {
-  const [hour, minutes] = time.split(":");
-  const numericHour = Number(hour);
-  const clockHour = numericHour % 12 || 12;
-  const minuteLabel = minutes === "00" ? "" : `:${minutes}`;
-  return `${clockHour}${minuteLabel} ${numericHour < 12 ? "AM" : "PM"}`;
-}
 
 export function TheClub() {
   // TODO: populate content/testimonials.ts with real member quotes once available — this section is built and gated, ready to activate with a single content edit.
@@ -91,11 +82,6 @@ export function TheClub() {
                   </a>
                 </div>
               </address>
-              {hours.verified && (
-                <p className="t-body t-tabular mt-6 border-t border-hairline-strong pt-5 font-semibold text-core-white">
-                  {formatTime(hours.opens)} – {formatTime(hours.closes)}
-                </p>
-              )}
             </Reveal>
           </div>
         </div>
@@ -105,7 +91,7 @@ export function TheClub() {
         <div className="container-cc">
           <Reveal>
             <span aria-hidden="true" className="mx-auto mb-8 block h-[3px] w-12 bg-gold" />
-            <h2 className="t-h2 headline-solid mx-auto max-w-[18ch]">Built From The Core</h2>
+            <h2 className="t-h2 headline-solid mx-auto max-w-[18ch]">Ready when you are.</h2>
             <p className="t-small mx-auto mt-6 max-w-[52ch] text-titanium">
               Choose a plan to start your membership registration.
             </p>

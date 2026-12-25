@@ -245,7 +245,7 @@ export function Nav() {
               unoptimized
             />
           </Link>
-          <ul className="hidden items-center gap-6 lg:flex">
+          <ul className="hidden items-center gap-5 lg:flex xl:gap-6">
             {site.nav.map((link) => (
               <li key={link.href}>
                 <Link
@@ -290,7 +290,7 @@ export function Nav() {
             <Button
               variant="primary"
               href="/pre-register"
-              className="hidden! shrink-0 px-4! lg:inline-flex! lg:px-[30px]!"
+              className="hidden! shrink-0 px-4! lg:inline-flex! xl:px-[30px]!"
             >
               {site.membershipCtaLabel}
             </Button>
