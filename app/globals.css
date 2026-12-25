@@ -114,27 +114,21 @@ body {
   text-transform: uppercase;
 }
 
-.headline-outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(185, 190, 198, 0.55);
-  paint-order: stroke fill;
-}
-
-@supports not (-webkit-text-stroke: 1px black) {
-  .headline-outline {
-    color: rgba(185, 190, 198, 0.55);
-    -webkit-text-stroke: none;
-  }
-}
-
-@media (max-width: 768px) {
-  .headline-outline {
-    -webkit-text-stroke: 1px rgba(185, 190, 198, 0.7);
-  }
-}
-
 .headline-solid {
   color: #F4F6F8;
+}
+
+/* The scrim belongs to the copy block, not the viewport, so hero text stays
+   readable over the video at every screen height. */
+.hero-copy {
+  padding-block: 8rem 6rem;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(11, 11, 13, 0.62) 7rem,
+    rgba(11, 11, 13, 0.72) 70%,
+    #0b0b0d 100%
+  );
 }
 
 .t-h2 {

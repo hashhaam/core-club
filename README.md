@@ -30,7 +30,7 @@ Visitors can compare the current membership plans, choose a term, and send their
 
 ## Features
 
-- **Club presentation:** Full-screen hero, facility statistics, equipment showcase, and dedicated sections for coaching, physiotherapy, and location information.
+- **Club presentation:** Full-screen hero with real club video and a poster-image fallback, facility statistics, equipment showcase, and dedicated sections for coaching, physiotherapy, and location information.
 - **Training spaces:** Six illustrated zones covering free weights, machines, functional training, cardio, yoga, and recovery.
 - **Facilities and amenities:** Grouped information for nutrition, wellness, classes, lockers, and club services.
 - **Membership comparison:** Original and discounted totals for one-, three-, six-, and twelve-month plans, with the current registration fee waiver.
@@ -133,7 +133,7 @@ core-club/
 │   └── not-found.tsx             # 404 view
 ├── components/
 │   ├── contact/                  # Enquiry form
-│   ├── layout/                   # Navigation, footer, social icons, and depth rail
+│   ├── layout/                   # Navigation, footer, and social icons
 │   ├── motion/                   # Reusable reveal animation
 │   ├── pre-register/             # Registration form and payment instructions
 │   ├── sections/                 # Homepage content sections
@@ -142,7 +142,8 @@ core-club/
 ├── public/
 │   ├── dumbbell/frames/          # 32-frame equipment animation
 │   ├── images/                   # Club and training-zone imagery
-│   └── logo/                     # Brand marks and logo variants
+│   ├── logo/                     # Brand marks and logo variants
+│   └── videos/                   # Desktop and mobile hero video
 ├── next.config.ts                # Next.js image configuration
 ├── eslint.config.mjs             # Lint configuration
 ├── postcss.config.mjs            # Tailwind PostCSS integration
@@ -209,10 +210,10 @@ The repository uses the standard Next.js build output and is not configured for 
 
 ## Current implementation notes
 
-- Hero, training-zone, and women's-hours images are marked in the source as temporary generated concept art awaiting real club photography.
+- The homepage hero uses real club video, with a poster image as the fallback when the video is not loaded or cannot play.
+- Training-zone and women's-hours images are marked in the source as temporary generated concept art awaiting real club photography.
 - Coach profile cards are hidden until verified profiles are supplied. Their links target `/trainers/[slug]`, but trainer detail routes are not currently implemented.
 - Testimonial rendering is available and remains hidden until verified member quotes are supplied.
-- The wide-screen depth rail displays static section labels; active-section scroll tracking is still a source TODO.
 
 ## Contributing
 

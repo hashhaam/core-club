@@ -1,7 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 
-import { DepthRail } from "@/components/layout/depth-rail";
 import { Footer } from "@/components/layout/footer";
 import { Nav } from "@/components/layout/nav";
 import { BackToTop } from "@/components/ui/back-to-top";
@@ -52,7 +51,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Analytics />
-        <DepthRail />
         <BackToTop />
         <Footer />
       </body>
