@@ -1,5 +1,5 @@
 import { Analytics } from "@vercel/analytics/next";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 import { Footer } from "@/components/layout/footer";
 import { Nav } from "@/components/layout/nav";
@@ -14,11 +14,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   title: {
     default: "Core Club | Premium Gym in D Ground, Faisalabad",
-    template: "%s — Core Club | Premium Gym in D Ground, Faisalabad",
+    template: "%s | Core Club, Faisalabad",
   },
   description:
-    "Core Club is a premium gym in D Ground, Faisalabad, with dedicated spaces for strength, cardio, functional training, yoga and recovery, plus coaching and women-only hours.",
+    "Premium gym in D Ground, Faisalabad. Strength, cardio, yoga, steam and ice bath, an in-house dietitian and physiotherapist, and women-only hours every day.",
+  // The preview image comes from app/opengraph-image.jpg.
+  openGraph: { type: "website", siteName: site.name, locale: "en_PK", url: "./" },
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: "#0b0b0d" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

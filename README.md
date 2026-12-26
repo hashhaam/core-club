@@ -40,7 +40,8 @@ Visitors can compare the current membership plans, choose a term, and send their
 - **Responsive navigation:** Fixed header, desktop links, mobile menu, and a back-to-top control.
 - **Motion:** Scroll-triggered reveals and a canvas-based dumbbell sequence using 32 WebP frames, with a static-image fallback.
 - **Accessibility support:** Skip-to-content link, visible focus styles, labelled forms, inline validation, focus management, and reduced-motion handling.
-- **Page metadata and analytics:** Canonical URLs, page titles and descriptions, application icons, and Vercel Analytics integration.
+- **Page metadata and analytics:** Canonical URLs, page titles and descriptions, application icons, a social preview image, and Vercel Analytics integration.
+- **Search engine support:** Generated `robots.txt`, `sitemap.xml`, and web app manifest, plus structured data for the site name, address, phone, and opening hours. Add new public pages to `app/sitemap.ts`.
 
 ## Technology
 
@@ -127,6 +128,10 @@ core-club/
 │   ├── pre-register/page.tsx     # Membership registration page
 │   ├── page.tsx                  # Homepage section composition
 │   ├── layout.tsx                # Shared layout and metadata
+│   ├── opengraph-image.jpg       # Social preview image
+│   ├── robots.ts                 # robots.txt
+│   ├── sitemap.ts                # sitemap.xml
+│   ├── manifest.ts               # Web app manifest
 │   ├── fonts.ts                  # Archivo and Inter configuration
 │   ├── globals.css               # Theme, typography, layout, and motion styles
 │   ├── error.tsx                 # Error recovery view
