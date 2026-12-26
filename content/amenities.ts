@@ -17,8 +17,8 @@ export type ServiceIcon =
   | "towel"
   | "parking"
   | "power"
-  | "speaker"
-  | "wifi"
+  | "bowl"
+  | "activity"
   | "snowflake";
 
 export type Amenities = {
@@ -29,8 +29,8 @@ export type Amenities = {
 };
 
 /**
- * Training areas live in content/zones.ts, physiotherapy in the coaching
- * section and diet plans in content/dietitian.ts. Keep each item in one place.
+ * Training areas live in content/zones.ts. The dietitian and physiotherapist are
+ * only named here; their details live in their own homepage sections.
  */
 export const amenities: Amenities = {
   tiles: [
@@ -110,8 +110,8 @@ export const amenities: Amenities = {
     { name: "Hygienic Towel Service", icon: "towel" },
     { name: "Plaza Parking", icon: "parking" },
     { name: "Full Power Backup", icon: "power" },
-    { name: "JBL Sound System", icon: "speaker" },
-    { name: "WiFi", icon: "wifi" },
+    { name: "In-house Dietitian", icon: "bowl" },
+    { name: "In-house Physiotherapist", icon: "activity" },
     { name: "Fully Air Conditioned", icon: "snowflake" },
   ],
   verified: true,

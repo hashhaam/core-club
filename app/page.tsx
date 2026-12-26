@@ -4,6 +4,7 @@ import { StrengthFloor } from "@/components/sections/strength-floor";
 import { Equipment } from "@/components/sections/equipment";
 import { Coaching } from "@/components/sections/coaching";
 import { Nutrition } from "@/components/sections/nutrition";
+import { Physiotherapy } from "@/components/sections/physiotherapy";
 import { Membership } from "@/components/sections/membership";
 import { GymTimings } from "@/components/sections/gym-timings";
 import { TheClub } from "@/components/sections/the-club";
@@ -19,6 +20,7 @@ export default function Home() {
       <Equipment />
       <Coaching />
       <Nutrition />
+      <Physiotherapy />
       <Membership />
       <GymTimings />
       <TheClub />

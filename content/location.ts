@@ -29,3 +29,8 @@ export const location: Location = {
   mapsUrl: "",
   verified: true,
 };
+
+/** Opens a chat with the club, with the message already typed. */
+export function whatsappLink(message: string): string {
+  return `https://wa.me/${location.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
+}

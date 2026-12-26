@@ -57,7 +57,7 @@ export const memberships: Memberships = {
         "Public lockers",
         "Showers and changing rooms",
         "Member app",
-        "WiFi and plaza parking",
+        "Plaza parking",
       ],
     },
   ],

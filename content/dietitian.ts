@@ -9,7 +9,6 @@ export const dietitian = {
   role: "Nutrition Expert & Wellness Coach",
   credentials: ["BS Human Nutrition & Dietetics", "MPhil Food & Nutrition (China)"],
   portrait: "/images/club/dietitian-portrait.webp",
-  instagram: "https://www.instagram.com/dietitian_aqsaqayyum",
   availability: [
     { days: "Monday to Friday", time: "6:30 PM – 9:30 PM", womenOnly: false },
     // Falls inside the club's women-only hours, so men cannot attend.

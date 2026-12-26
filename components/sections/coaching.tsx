@@ -4,6 +4,9 @@ import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { OutlineIcon } from "@/components/ui/outline-icon";
 import { coaches, placeholderCoaches, type Coach } from "@/content/coaches";
+import { whatsappLink } from "@/content/location";
+
+const enquiryHref = whatsappLink("Hello Core Club, I would like to ask about coaching.");
 
 function CoachCard({ coach, delay }: { coach: Coach; delay: number }) {
   return (
@@ -78,7 +81,7 @@ export function Coaching() {
           </p>
           <Button
             variant="secondary"
-            href="/#the-club"
+            href={enquiryHref}
             className="mt-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
             ASK ABOUT COACHING
@@ -92,24 +95,6 @@ export function Coaching() {
             ))}
           </ul>
         )}
-
-        <Reveal className="mt-10 rounded-[16px] border border-hairline-strong bg-surface-1 p-6 sm:mt-12 sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-12">
-          <div className="max-w-[56ch]">
-            <h3 className="t-h3 text-core-white">In-house Physiotherapy</h3>
-            <p className="t-body mt-4 text-titanium">
-              Need advice around an injury or training-related concern? In-house
-              physiotherapy consultations are available at Core Club. Speak to
-              the team to arrange a consultation.
-            </p>
-          </div>
-          <Button
-            variant="ghost"
-            href="/#the-club"
-            className="mt-8 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:mt-0"
-          >
-            ASK ABOUT PHYSIOTHERAPY
-          </Button>
-        </Reveal>
       </div>
     </section>
   );

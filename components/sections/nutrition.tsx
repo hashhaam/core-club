@@ -1,15 +1,14 @@
 import Image from "next/image";
 
-import { SocialIcon } from "@/components/layout/social-icon";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { OutlineIcon } from "@/components/ui/outline-icon";
 import { dietitian } from "@/content/dietitian";
-import { location } from "@/content/location";
+import { whatsappLink } from "@/content/location";
 
-const bookingHref = `https://wa.me/${location.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
+const bookingHref = whatsappLink(
   `Hello Core Club, I would like to book a consultation with ${dietitian.name}.`,
-)}`;
+);
 
 export function Nutrition() {
   if (!dietitian.verified) return null;
@@ -91,15 +90,9 @@ export function Nutrition() {
                 </div>
               ))}
             </dl>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Button variant="primary" href={bookingHref}>
-                Book on WhatsApp
-              </Button>
-              <Button variant="ghost" href={dietitian.instagram} className="gap-2.5">
-                <SocialIcon platform="Instagram" className="size-4 shrink-0" />
-                Instagram
-              </Button>
-            </div>
+            <Button variant="primary" href={bookingHref} className="mt-6 w-full sm:w-auto">
+              Book on WhatsApp
+            </Button>
           </Reveal>
         </div>
       </div>

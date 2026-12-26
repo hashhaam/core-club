@@ -110,11 +110,11 @@ There is currently no automated test suite or `test` script. Run linting separat
 
 | Route | Description |
 | --- | --- |
-| `/` | Club overview, training zones, facilities, equipment, coaching, nutrition, memberships, gym timings, and location |
+| `/` | Club overview, training zones, facilities, equipment, coaching, nutrition, physiotherapy, memberships, gym timings, and location |
 | `/pre-register` | Two-step membership registration and payment verification flow |
 | `/contact` | Contact information, enquiry form, opening hours, social links, and map |
 
-Homepage sections use anchor links such as `/#strength-floor`, `/#facilities`, `/#coaching`, `/#nutrition`, `/#membership`, `/#timings`, and `/#the-club`. The older `/#womens-hours` link still works.
+Homepage sections use anchor links such as `/#strength-floor`, `/#facilities`, `/#coaching`, `/#nutrition`, `/#physiotherapy`, `/#membership`, `/#timings`, and `/#the-club`. The older `/#womens-hours` link still works.
 
 The shared root layout provides navigation, footer, analytics, and global interface elements. Custom error and not-found views are defined in `app/`.
 
@@ -213,6 +213,7 @@ The repository uses the standard Next.js build output and is not configured for 
 
 - The homepage hero uses real club video, with a poster image as the fallback when the video is not loaded or cannot play.
 - The steam room and ice bath tiles use free Unsplash photos (by Dominik Neuner and Alex He) and carry a "Representative image" label. When real photos are ready, replace the files in `public/images/facilities/` and remove `representative: true` in `content/amenities.ts`.
+- The physiotherapy section uses a free Unsplash photo by Yury Kirillov with a "Representative image" label. Replace `public/images/club/physiotherapy.webp` and remove the label in `components/sections/physiotherapy.tsx` when a real photo is ready.
 - Coach cards show placeholders locally and on Vercel previews. The live site hides them until real profiles are added to `content/coaches.ts`.
 - Testimonial rendering is available and remains hidden until verified member quotes are supplied.
 
